@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup Page </title>
+</head>
+<body>
+	<section>
+		<!-- <h1 th:text="'Hi, ' + ${desc}">Signup Page</h1>
+		<h2>Here we are going to write about Smart Contact Manager</h2> -->
+		
+		<div class="container">
+			<div class="row">
+				<div class="col-md-8 offset-md-2">
+					<div class="my-card mt-3">
+					
+					<div th:if="${session.message}" th:classappend="${session.message.type}"  class="alert" role="alert">
+					      <p class="text-center" th:text="${session.message.content}"></p>
+					      <!-- <th:block th:text="${session.removeAttribute('message')}"></th:block> -->
+					</div>
+					
+						<div class="container text-center">
+							<img alt="Register_Image" style="width: 85px;" th:src="@{/Images/checklist.png}" src="">
+						</div>
+						<h1 class="text-center">SignUp Here</h1>
+						<form novalidate action="" th:action="@{/do_register}" method="post" th:object="${user}">
+							<div class="mb-3">
+							    <label for="name_field" class="form-label">Your Name</label>
+							    <input type="text" name="name" th:value="${user.name}" th:classappend ="${#fields.hasErrors('name')? 'is-invalid':''}" class="form-control" id="name_field" aria-describedby="nameHelp" placeholder="Enter Name" required="required">
+							    <div class="invalid-feedback" th:each="e : ${#fields.errors('name')}" th:text="${e}">
+						        	You must agree before submitting.
+						      	</div>
+							</div>
+							<div class="mb-3">
+							    <label for="email_field" class="form-label">Your Email</label>
+							    <input type="text" name="email" th:value="${user.email}" th:classappend ="${#fields.hasErrors('email')? 'is-invalid':''}" class="form-control" id="email_field" aria-describedby="emailHelp" placeholder="Enter Email" required="required">
+							    <div class="invalid-feedback" th:each="e : ${#fields.errors('email')}" th:text="${e}">
+						        	You must agree before submitting.
+						      	</div>
+							</div>
+							<div class="mb-3">
+							    <label for="passowrd_field" class="form-label">Your Password</label>
+							    <input type="password" name="password" th:value="${user.password}" class="form-control" id="passowrd_field" aria-describedby="passowrdHelp" placeholder="Enter Passowrd" required="required">
+							</div>
+							<div class="mb-3">
+							  <label for="exampleFormControlTextarea1" class="form-label">About You</label>
+							  <textarea class="form-control" name="about" th:text="${user.about}" th:classappend ="${#fields.hasErrors('about')? 'is-invalid':''}" placeholder="Enter Something About Yourself" rows="3"></textarea>
+							  <div class="invalid-feedback" th:each="e : ${#fields.errors('about')}" th:text="${e}">
+						        	You must agree before submitting.
+						      </div>
+							</div>
+							<div class="form-check form-group">
+							  <input class="form-check-input" name="agreement" type="checkbox" id="agreement">
+							  <label class="form-check-label" for="agreement">
+							    Accept terms and conditions
+							  </label>
+							</div>
+							<div class="container text-center">
+								<button type="submit" class="btn bg-primary text-white">
+									Submit
+								</button>
+								<button type="reset" class="btn btn-warning text-white">
+									Reset
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>
